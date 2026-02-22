@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>📝 My Task Manager</h1>
+    <p class="subtitle">Stay organized, get things done</p>
+
+    <!-- Add Task Section -->
+    <div class="add-section">
+      <input type="text" id="taskInput" placeholder="Enter a new task..." />
+      <select id="prioritySelect">
+        <option value="low">Low Priority</option>
+        <option value="medium" selected>Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
+      <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+      <button class="filter-btn" onclick="filterTasks('pending', this)">Pending</button>
+      <button class="filter-btn" onclick="filterTasks('done', this)">Completed</button>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats">
+      <span>Total: <strong id="totalCount">0</strong></span>
+      <span>Pending: <strong id="pendingCount">0</strong></span>
+      <span>Done: <strong id="doneCount">0</strong></span>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList"></ul>
+
+    <!-- Empty Message -->
+    <div id="emptyMsg" class="empty-msg">No tasks yet. Add one above!</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
